@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1117;
+      color: #f0f0f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: sans-serif;
+      padding: 40px;
+    }
+    #step-label {
+      font-size: 1.4rem;
+      color: #7cb9e8;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    #arabic {
+      font-family: 'Scheherazade New', serif;
+      font-size: 4.5rem;
+      line-height: 2;
+      text-align: center;
+      direction: rtl;
+      color: #ffffff;
+      margin-bottom: 32px;
+    }
+    #translation {
+      font-size: 1.3rem;
+      line-height: 1.7;
+      text-align: center;
+      color: rgba(255,255,255,0.65);
+      max-width: 900px;
+    }
+    #rakaat {
+      position: fixed;
+      bottom: 24px;
+      right: 32px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.35);
+    }
+    @import url('https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700&display=swap');
+  </style>
+</head>
+<body>
+  <div id="step-label"></div>
+  <div id="arabic"></div>
+  <div id="translation"></div>
+  <div id="rakaat"></div>
+
+  <script>
+    const ctx = cast.framework.CastReceiverContext.getInstance();
+
+    ctx.addCustomMessageListener('urn:x-cast:com.yourapp.nur', event => {
+      const { arabic, translation, stepName, rakaat, totalRakaat } = event.data;
+      document.getElementById('arabic').textContent = arabic || '';
+      document.getElementById('translation').textContent = translation || '';
+      document.getElementById('step-label').textContent = stepName || '';
+      document.getElementById('rakaat').textContent =
+        rakaat ? `Rakaat ${rakaat}/${totalRakaat}` : '';
+    });
+
+    ctx.start({ disableIdleTimeout: true });
+  </script>
+</body>
+</html>
